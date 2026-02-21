@@ -1,0 +1,9 @@
+# Entorno virtual
+venv/
+
+# Archivos de datos (personales)
+gastos.json
+
+# Archivos generados
+*.png
+__pycache__/
