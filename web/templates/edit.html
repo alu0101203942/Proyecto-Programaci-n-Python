@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Editar gasto</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    .box { border: 1px solid #ddd; padding: 16px; border-radius: 10px; }
+    input { padding: 8px; width: 100%; box-sizing: border-box; }
+    button { padding: 8px 12px; cursor: pointer; }
+    .row { margin-bottom: 10px; }
+    .muted { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Editar gasto</h1>
+
+  <div class="box">
+    <form method="post" action="{{ url_for('edit_save', idx=idx) }}">
+      <div class="row">
+        <div class="muted">Cantidad (€)</div>
+        <input name="cantidad" value="{{ gasto.get('cantidad','') }}" required>
+      </div>
+      <div class="row">
+        <div class="muted">Categoría</div>
+        <input name="categoria" value="{{ gasto.get('categoria','') }}">
+      </div>
+      <div class="row">
+        <div class="muted">Descripción</div>
+        <input name="descripcion" value="{{ gasto.get('descripcion','') }}">
+      </div>
+      <div class="row">
+        <div class="muted">Fecha (YYYY-MM-DD)</div>
+        <input name="fecha" value="{{ gasto.get('fecha','') }}">
+      </div>
+
+      <button type="submit">Guardar</button>
+      <a href="{{ url_for('index') }}">Cancelar</a>
+    </form>
+  </div>
+</body>
+</html>

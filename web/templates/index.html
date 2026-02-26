@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Gestor de Gastos (Web)</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    .box { border: 1px solid #ddd; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    td.num { text-align: right; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { padding: 8px; }
+    button { padding: 8px 12px; cursor: pointer; }
+    .ok { color: #0a7; }
+    .error { color: #c22; }
+    .muted { color: #666; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Gestor de Gastos (Web)</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="box">
+        {% for cat, msg in messages %}
+          <div class="{{cat}}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="box">
+    <h2>Añadir gasto</h2>
+    <form method="post" action="{{ url_for('add') }}">
+      <div class="row">
+        <div>
+          <div class="muted">Cantidad (€)</div>
+          <input name="cantidad" placeholder="12.50" required>
+        </div>
+        <div>
+          <div class="muted">Categoría</div>
+          <input name="categoria" placeholder="comida">
+        </div>
+        <div style="flex:1; min-width: 240px;">
+          <div class="muted">Descripción</div>
+          <input name="descripcion" placeholder="Café..." style="width:100%;">
+        </div>
+        <div>
+          <div class="muted">Fecha (YYYY-MM-DD)</div>
+          <input name="fecha" placeholder="(vacío = hoy)">
+        </div>
+      </div>
+      <p><button type="submit">Añadir</button></p>
+    </form>
+  </div>
+
+  <div class="box">
+    <h2>Gastos</h2>
+    <p><b>Total:</b> {{ "%.2f"|format(total) }} €</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Fecha</th>
+          <th>Categoría</th>
+          <th>Descripción</th>
+          <th style="text-align:right;">Cantidad (€)</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for g in gastos %}
+        <tr>
+          <td>{{ loop.index0 }}</td>
+          <td>{{ g.get("fecha","") }}</td>
+          <td>{{ g.get("categoria","") }}</td>
+          <td>{{ g.get("descripcion","") }}</td>
+          <td class="num">{{ "%.2f"|format(g.get("cantidad",0)|float) }}</td>
+          <td>
+            <a href="{{ url_for('edit_form', idx=loop.index0) }}">Editar</a>
+            |
+            <form method="post" action="{{ url_for('delete', idx=loop.index0) }}" style="display:inline;">
+              <button type="submit" onclick="return confirm('¿Eliminar este gasto?')">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
